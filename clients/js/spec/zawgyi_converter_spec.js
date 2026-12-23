@@ -746,6 +746,24 @@ describe("ZawgyiConverter Z2U", function () {
 });
 
 describe("ZawgyiConverter U2Z", function () {
+    it("should position the e vowel before its own consonant stack", function () {
+        const converter = new ZawgyiConverter();
+        [
+            ["နိဒ္ဒေသ", "နိေဒၵသ"],
+            ["ပက္ခေ", "ပေကၡ"],
+            ["စက္ကေ", "စေကၠ"],
+            ["နန္ဒေ", "နေႏၵ"],
+            ["ကက္ကသေ", "ကကၠေသ"],
+            ["ဋ္ဋေ", "ေ႗"],
+            ["ဉ္ဈေ", "ေဉၩ"],
+            ["န္ဈေ", "ေနၩ"]
+        ].forEach(function (pair) {
+            const converted = converter.unicodeToZawgyi(pair[0]);
+            expect(converted).toEqual(pair[1]);
+            expect(converter.zawgyiToUnicode(converted)).toEqual(pair[0]);
+        });
+    });
+
     // TODO: Enable this test case once fixed. (change "xit" to "it")
     it("should pass the data-driven test", function () {
         const converter = new ZawgyiConverter();
