@@ -101,19 +101,15 @@ public final class TransliterateZ2U extends Transliterate {
     phase0.addRule(new Rule("\u1091", "\u100F\u1039\u100D"));
     phase0.addRule(new Rule("\u1092", "\u100B\u1039\u100C"));
     phase0.addRule(new Rule("\u1097", "\u100B\u1039\u100B"));
+    phase0.addRule(new Rule("\u1044\u1004\u1039\u1038", "\u104E\u1004\u103A\u1038"));
     phase0.addRule(new Rule("\u104E", "\u104E\u1004\u103A\u1038"));
 
     // Rules for phase 1
     Phase phase1 = addPhase();
     phase1.addRule(new Rule("\u1040([^\u1040-\u1049])", "\u101D$1")
           .setMatchOnStart());
-    phase1.addRule(new Rule("\u1044([^\u1040-\u1049])", "\u104E$1")
-          .setMatchOnStart()
-          .setRevisitPosition(0));
     phase1.addRule(new Rule("([^\u1040-\u1049])\u1040$", "$1\u101D"));
-    phase1.addRule(new Rule("([^\u1040-\u1049])\u1044$", "$1\u104E"));
     phase1.addRule(new Rule("([\u102B-\u103F])\u1040([^\u1040-\u1049])", "$1\u101D$2"));
-    phase1.addRule(new Rule("([\u102B-\u103F])\u1044([^\u1040-\u1049])", "$1\u104E$2"));
 
     // Rules for phase 2
     Phase phase2 = addPhase();

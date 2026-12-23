@@ -131,25 +131,24 @@ $wspace = [\u0020\u00a0\u1680\u2000-\u200d\u2060\u202f\u205f\u3000\ufeff];
 \u1091 → \u100F\u1039\u100D ;
 \u1092 → \u100B\u1039\u100C ;
 \u1097 → \u100B\u1039\u100B ;
+# Digit four stands for the symbol only in the Zawgyi spelling ၄င္း.
+\u1044\u1004\u1039\u1038 → \u104E\u1004\u103A\u1038 ;
 \u104E → \u104E\u1004\u103A\u1038 ;
 
 
 ####
-#### STAGE 1.01: Digits 0 and 4 used instead of letters
+#### STAGE 1.01: Digit 0 used instead of a letter
 # Case of MYANMAR digit being used instead of a letter
-# Lone digit zero and four at start
+# Lone digit zero at start
 ::Null;
 ^ \u1040 ($nondigits) → \u101D $1;
-^ \u1044 ($nondigits) → | \u104E $1 ;
 
-# Lone digit zero or four at end
+# Lone digit zero at end
 ($nondigits) \u1040 $ → $1 \u101D;
-($nondigits) \u1044 $ → $1 \u104e;
 
-# Evowel and dependent vowel signs before 0 or 4 only
+# Evowel and dependent vowel signs before 0 only
 #   -> convert to the consonant.
 ([\u102b-\u103f]) \u1040 ($nondigits) → $1 \u101d $2;
-([\u102b-\u103f]) \u1044 ($nondigits) → $1 \u104E $2;
 
 
 ####

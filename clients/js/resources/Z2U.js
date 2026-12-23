@@ -279,6 +279,10 @@ function getAllRulesZ2U() {
       s: '\u100B\u1039\u100B',
     },
     {
+      p: RegExp('^' + '\u1044\u1004\u1039\u1038'),
+      s: '\u104E\u1004\u103A\u1038',
+    },
+    {
       p: RegExp('^' + '\u104E'),
       s: '\u104E\u1004\u103A\u1038',
     },
@@ -290,26 +294,12 @@ function getAllRulesZ2U() {
       matchOnStart: 'true',
     },
     {
-      p: RegExp('^' + '\u1044([^\u1040-\u1049])'),
-      s: '\u104E$1',
-      matchOnStart: 'true',
-      revisit: 0,
-    },
-    {
       p: RegExp('^' + '([^\u1040-\u1049])\u1040$'),
       s: '$1\u101D',
     },
     {
-      p: RegExp('^' + '([^\u1040-\u1049])\u1044$'),
-      s: '$1\u104E',
-    },
-    {
       p: RegExp('^' + '([\u102B-\u103F])\u1040([^\u1040-\u1049])'),
       s: '$1\u101D$2',
-    },
-    {
-      p: RegExp('^' + '([\u102B-\u103F])\u1044([^\u1040-\u1049])'),
-      s: '$1\u104E$2',
     },
   ];
   var rules2 = [
