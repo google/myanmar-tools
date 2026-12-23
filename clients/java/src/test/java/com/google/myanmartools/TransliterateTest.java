@@ -569,7 +569,7 @@ public class TransliterateTest {
           },
     {  // #101 From case #134: Other
       "ျပန္လမ္းမဲ့ကြၽန္းအပိုင္း၄",
-          "ပြန်လမ်းမဲ့ကျွန်းအပိုင်း၎"
+          "ပြန်လမ်းမဲ့ကျွန်းအပိုင်း၄"
           },
     {  // #102 From case #173: Other
       "xxx.ေေလးေလးလို း ကား",
@@ -728,6 +728,14 @@ private final String[][] normalizeTestCases = {
     return output;
   }
 
+
+  @Test
+  public void digitFour() {
+    assertWithMessage("count").that(z2U.convert("၄ ခု")).isEqualTo("၄ ခု");
+    assertWithMessage("trailing digit").that(z2U.convert("က၄")).isEqualTo("က၄");
+    assertWithMessage("symbol").that(z2U.convert("၄င္း")).isEqualTo("၎င်း");
+    assertWithMessage("embedded symbol").that(z2U.convert("က၄င္း")).isEqualTo("က၎င်း");
+  }
 
   @Test
   public void sanity() {

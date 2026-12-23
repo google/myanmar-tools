@@ -547,7 +547,7 @@ var zawygi_unicode_convert_data = [
     },
     {  // #101 From case #134: Other
       z: "ျပန္လမ္းမဲ့ကြၽန္းအပိုင္း၄",
-      u: "ပြန်လမ်းမဲ့ကျွန်းအပိုင်း၎"
+      u: "ပြန်လမ်းမဲ့ကျွန်းအပိုင်း၄"
     },
     {  // #102 From case #173: Other
       z: "xxx.ေေလးေလးလို း ကား",
@@ -734,6 +734,17 @@ if (typeof process !== "undefined") {
 }
 
 describe("ZawgyiConverter Z2U", function () {
+    it("should preserve digit four except in the Zawgyi spelling of ၎င်း", function () {
+        const converter = new ZawgyiConverter();
+        expect(converter.zawgyiToUnicode("အပိုင္း ၄")).toEqual("အပိုင်း ၄");
+        expect(converter.zawgyiToUnicode("၄ ခု")).toEqual("၄ ခု");
+        expect(converter.zawgyiToUnicode("က၄")).toEqual("က၄");
+        expect(converter.zawgyiToUnicode("ေလး၄ ခု")).toEqual("လေး၄ ခု");
+        expect(converter.zawgyiToUnicode("၁၄")).toEqual("၁၄");
+        expect(converter.zawgyiToUnicode("၄င္း")).toEqual("၎င်း");
+        expect(converter.zawgyiToUnicode("က၄င္း")).toEqual("က၎င်း");
+    });
+
     it("should pass the data-driven test", function () {
         const converter = new ZawgyiConverter();
         for (var i = 0; i < zawygi_unicode_convert_data.length; i++) {
