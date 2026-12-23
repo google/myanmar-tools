@@ -751,6 +751,25 @@ private final String[][] normalizeTestCases = {
   }
 
   @Test
+  public void eVowelWithStackedConsonants() {
+    String[][] examples = {
+      {"နိဒ္ဒေသ", "နိေဒၵသ"},
+      {"ပက္ခေ", "ပေကၡ"},
+      {"စက္ကေ", "စေကၠ"},
+      {"နန္ဒေ", "နေႏၵ"},
+      {"ကက္ကသေ", "ကကၠေသ"},
+      {"ဋ္ဋေ", "ေ႗"},
+      {"ဉ္ဈေ", "ေဉၩ"},
+      {"န္ဈေ", "ေနၩ"}
+    };
+    for (String[] pair : examples) {
+      String converted = u2Z.convert(pair[0]);
+      assertWithMessage(pair[0]).that(converted).isEqualTo(pair[1]);
+      assertWithMessage(pair[1]).that(z2U.convert(converted)).isEqualTo(pair[0]);
+    }
+  }
+
+  @Test
   public void u2ZT1() {
     String z1 = "\u1011\u1039";
     String u1 = "\u1011\u103a";

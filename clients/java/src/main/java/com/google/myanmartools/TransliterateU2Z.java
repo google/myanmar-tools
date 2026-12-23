@@ -94,6 +94,10 @@ public final class TransliterateU2Z extends Transliterate {
 
     // Rules for phase 1
     Phase phase1 = addPhase();
+    phase1.addRule(new Rule("\u1014([\u1060-\u1068\u106C\u106D\u1070-\u107C\u1085\u1093\u1096])\u1031", "\u1031\u108F$1"));
+    phase1.addRule(new Rule("([\u1000-\u1021])([\u1060-\u1068\u106C\u106D\u1070-\u107C\u1085\u1093\u1096])\u1031", "\u1031$1$2"));
+    phase1.addRule(new Rule("([\u1000-\u1021])\u1069\u1031", "\u1031$1\u1069"));
+    phase1.addRule(new Rule("([\u106E\u106F\u1091\u1092\u1097])\u1031", "\u1031$1"));
     phase1.addRule(new Rule("\u1014([\u1060-\u1068\u106C\u106D\u1070-\u107C\u1085\u1093\u1096])([\u102D\u102E\u1032\u1036\u1039\u1064]*)\u103B", "\u103B\u108F$1$2"));
     phase1.addRule(new Rule("\u1014\u103B([\u103C\u103D]*)(\u1031*)", "$2\u103B\u108F$1"));
     phase1.addRule(new Rule("([\u1000-\u1021])\u103B([\u103C\u103D]*)\u1031", "\u1031\u103B$1$2"));

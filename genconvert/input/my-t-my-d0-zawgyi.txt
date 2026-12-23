@@ -123,6 +123,14 @@ $ukinzi ($consonant) > $1 \u1064 ;
 #### PHASE 1: Everything is now in Zawgyi code points. REORDERING RULES.
 ::Null;
 
+# Move E before the stack, using short Na only for its usual subscripts.
+\u1014 ($subscriptitem) \u1031 > \u1031 \u108f $1 ;
+($consonant) ($subscriptitem) \u1031 > \u1031 $1 $2 ;
+# Subscripted Jha is mapped to U+1069 but is not in $subscriptitem.
+($consonant) \u1069 \u1031 > \u1031 $1 \u1069 ;
+# Some stacks were mapped to a single glyph in the previous phase.
+([\u106e\u106f\u1091\u1092\u1097]) \u1031 > \u1031 $1 ;
+
 # Handle Na with lower modifiers, medial ra.
 \u1014 ($subscriptitem) ($highsignZ*) \u103b > \u103b \u108f $1 $2;
 \u1014 \u103b ([\u103c\u103d]*) (\u1031*) > $2 \u103b \u108f $1;
