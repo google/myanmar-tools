@@ -14,6 +14,22 @@ class TestZawgyiDetector(unittest.TestCase):
         """Create a ZawgyiDetector instance."""
         self.detector = ZawgyiDetector()
 
+    def test_model_order(self):
+        """Match Java for characters outside the sorted Myanmar ranges."""
+        for text, expected in [
+            ('\ua9e0', 0.5466339260610232),
+            ('\uaa75', 0.5466339260610232),
+            ('\ua9e0\u1000', 0.5475347770418577),
+            ('\u1000\u200b\u1000', 0.4184829149988769),
+        ]:
+            with self.subTest(text=text):
+                self.assertAlmostEqual(
+                    self.detector.get_zawgyi_probability(text), expected
+                )
+        self.assertEqual(
+            self.detector.get_zawgyi_probability('abc'), float('-inf')
+        )
+
     def test_strong(self):
         """Test a Unicode string and a Zawgyi string."""
         strong_unicode = 'အပြည်ပြည်ဆိုင်ရာ လူ့အခွင့်အရေး ကြေညာစာတမ်း'
