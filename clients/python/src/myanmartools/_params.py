@@ -21,7 +21,7 @@ def check_signature(stream: BinaryIO) -> str:
     """
     Check signature of the model file and return characters used by the model.
 
-    The characters returned are sorted in lexicographical order.
+    Characters are returned in the order used by the model parameters.
     """
     uzmodel_tag = stream.read(8)
     if uzmodel_tag != b'UZMODEL ':

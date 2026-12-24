@@ -1,6 +1,5 @@
 """Zawgyi detector module."""
 
-from bisect import bisect_left
 from importlib.resources import open_binary
 from itertools import chain, filterfalse
 from math import exp, inf, isnan, nan
@@ -12,7 +11,7 @@ from ._params import check_signature, read_params
 class ZawgyiDetector:
     """A detector of Myanmar Zawgyi encoding."""
 
-    __slots__ = ['_chars', '_params']
+    __slots__ = ['_states', '_params']
 
     def __init__(self) -> None:
         """Intialize the detector."""
@@ -20,7 +19,9 @@ class ZawgyiDetector:
             'myanmartools.resources',
             'zawgyiUnicodeModel.dat'
         ) as stream:
-            self._chars = check_signature(stream)
+            # Table rows follow model order, not Unicode code point order.
+            chars = check_signature(stream)
+            self._states = {char: i for i, char in enumerate(chars, 1)}
             self._params = read_params(stream)
             # the 0 node is for foreign characters so mark as nan
             self._params[0] = nan
@@ -33,10 +34,7 @@ class ZawgyiDetector:
         """
         if char is None:
             return 0
-        i = bisect_left(self._chars, char)
-        if i < len(self._chars) and self._chars[i] == char:
-            return i + 1
-        return 0
+        return self._states.get(char, 0)
 
     def _llrs(self, string: str) -> Iterator[float]:
         """
@@ -45,7 +43,7 @@ class ZawgyiDetector:
         The first and last characters are paired with None on the left
         and right respectively.
         """
-        size = len(self._chars) + 1
+        size = len(self._states) + 1
         return map(
             lambda i, j: self._params[self._state(i) * size + self._state(j)],
             chain((None,), string),
